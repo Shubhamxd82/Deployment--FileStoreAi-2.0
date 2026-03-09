@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TG FileLink Bot — Complete Setup Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #08090f;
+  --surface: #0f1018;
+  --card: #13141f;
+  --border: #1e2035;
+  --accent: #5865f2;
+  --accent2: #f97316;
+  --accent3: #22c55e;
+  --accent4: #a855f7;
+  --text: #e2e4f0;
+  --muted: #6b7280;
+  --yellow: #eab308;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-size:15px;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+/* ── Hero ── */
+.hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:4rem 1.5rem 6rem;
+  position:relative;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 30% 20%, rgba(88,101,242,.18) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 70%, rgba(168,85,247,.12) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 50% 50%, rgba(249,115,22,.08) 0%, transparent 60%);
+  pointer-events:none;
+}
+.grid-overlay{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(88,101,242,.15);
+  border:1px solid rgba(88,101,242,.3);
+  color:#a5b4fc;
+  padding:.35rem 1rem;
+  border-radius:999px;
+  font-size:.8rem;
+  font-weight:500;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  margin-bottom:1.5rem;
+  animation:fadeUp .6s ease both;
+}
+.hero h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2.2rem, 6vw, 4rem);
+  font-weight:800;
+  line-height:1.1;
+  margin-bottom:1.2rem;
+  animation:fadeUp .6s .1s ease both;
+}
+.hero h1 span{
+  background:linear-gradient(135deg, #5865f2, #a855f7, #f97316);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero p{
+  font-size:1.05rem;
+  color:var(--muted);
+  max-width:560px;
+  margin:0 auto 2.5rem;
+  animation:fadeUp .6s .2s ease both;
+}
+.hero-steps{
+  display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;
+  margin-bottom:3rem;
+  animation:fadeUp .6s .3s ease both;
+}
+.hero-step{
+  display:flex;align-items:center;gap:.5rem;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:.5rem 1rem;
+  font-size:.82rem;
+  color:var(--text);
+}
+.hero-step .dot{width:8px;height:8px;border-radius:50%}
+
+/* ── Layout ── */
+.container{max-width:860px;margin:0 auto;padding:0 1.5rem}
+
+/* ── Section header ── */
+.section-label{
+  display:flex;align-items:center;gap:.75rem;
+  margin-bottom:1rem;
+}
+.section-num{
+  width:32px;height:32px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:700;font-size:.85rem;
+  flex-shrink:0;
+}
+.section-title{
+  font-family:'Syne',sans-serif;
+  font-size:1.4rem;font-weight:700;
+}
+
+/* ── Cards ── */
+.step-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  margin-bottom:2.5rem;
+  overflow:hidden;
+  transition:border-color .2s;
+}
+.step-card:hover{border-color:rgba(88,101,242,.3)}
+
+.card-header{
+  padding:1.5rem 1.75rem;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:1rem;
+}
+.card-icon{
+  width:48px;height:48px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;flex-shrink:0;
+}
+.card-header-text h2{
+  font-family:'Syne',sans-serif;
+  font-weight:700;font-size:1.1rem;margin-bottom:.15rem;
+}
+.card-header-text p{font-size:.83rem;color:var(--muted)}
+
+.card-body{padding:1.75rem}
+
+/* ── Steps ── */
+.steps{display:flex;flex-direction:column;gap:1.2rem}
+.step{
+  display:flex;gap:1rem;align-items:flex-start;
+}
+.step-n{
+  width:28px;height:28px;border-radius:8px;
+  background:rgba(88,101,242,.15);border:1px solid rgba(88,101,242,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:700;font-size:.75rem;
+  color:#a5b4fc;flex-shrink:0;margin-top:.1rem;
+}
+.step-content{flex:1}
+.step-content strong{color:var(--text);font-weight:500}
+.step-content p{color:var(--muted);font-size:.9rem;margin-top:.2rem}
+
+/* ── Code blocks ── */
+.code{
+  background:#0a0b12;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:.85rem 1rem;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.78rem;
+  color:#c4cbe8;
+  overflow-x:auto;
+  margin:1rem 0;
+  position:relative;
+}
+.code .label{
+  font-family:'DM Sans',sans-serif;
+  font-size:.7rem;
+  color:var(--muted);
+  margin-bottom:.5rem;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+.hl{color:#a5b4fc}
+.hl2{color:#86efac}
+.hl3{color:#fde68a}
+.hl4{color:#f9a8d4}
+
+/* ── Callout boxes ── */
+.callout{
+  border-radius:10px;
+  padding:1rem 1.2rem;
+  font-size:.88rem;
+  margin:1rem 0;
+  display:flex;gap:.7rem;
+  align-items:flex-start;
+}
+.callout-icon{font-size:1rem;flex-shrink:0;margin-top:.05rem}
+.callout.info{background:rgba(88,101,242,.1);border:1px solid rgba(88,101,242,.25);color:#c7d2fe}
+.callout.warn{background:rgba(234,179,8,.08);border:1px solid rgba(234,179,8,.25);color:#fef08a}
+.callout.success{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);color:#bbf7d0}
+.callout.tip{background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.2);color:#fed7aa}
+
+/* ── Table ── */
+.env-table{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:.5rem}
+.env-table th{
+  background:rgba(88,101,242,.1);color:#a5b4fc;
+  padding:.6rem .8rem;text-align:left;
+  font-family:'Syne',sans-serif;font-weight:600;font-size:.75rem;
+  letter-spacing:.04em;text-transform:uppercase;
+}
+.env-table td{
+  padding:.6rem .8rem;
+  border-bottom:1px solid var(--border);
+  color:var(--muted);vertical-align:top;
+}
+.env-table tr:last-child td{border-bottom:none}
+.env-table td:first-child{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.75rem;color:#a5b4fc;white-space:nowrap;
+}
+.req{color:#f87171;font-size:.7rem;font-weight:600}
+
+/* ── Tag chips ── */
+.tag{
+  display:inline-block;
+  padding:.15rem .5rem;
+  border-radius:5px;
+  font-size:.72rem;font-weight:500;
+}
+.tag-req{background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid rgba(239,68,68,.25)}
+.tag-opt{background:rgba(107,114,128,.15);color:#9ca3af;border:1px solid rgba(107,114,128,.2)}
+
+/* ── Worker code paste area ── */
+.paste-area{
+  background:#06070d;
+  border:2px dashed rgba(88,101,242,.35);
+  border-radius:12px;
+  padding:1.5rem;
+  text-align:center;
+  margin:1rem 0;
+}
+.paste-area p{color:var(--muted);font-size:.85rem;margin-bottom:.5rem}
+.paste-area .big{font-size:2rem}
+
+/* ── Progress tracker ── */
+.tracker{
+  position:fixed;
+  right:1.5rem;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:.5rem;
+  z-index:100;
+}
+.tracker-dot{
+  width:10px;height:10px;border-radius:50%;
+  background:var(--border);cursor:pointer;
+  transition:background .2s,transform .2s;
+}
+.tracker-dot:hover,.tracker-dot.active{
+  background:var(--accent);transform:scale(1.3);
+}
+@media(max-width:700px){.tracker{display:none}}
+
+/* ── Bottom nav ── */
+.nav-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:.75rem;margin-top:1.5rem;
+}
+.nav-btn{
+  display:flex;align-items:center;gap:.5rem;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.7rem 1rem;
+  font-size:.82rem;color:var(--text);
+  cursor:pointer;text-decoration:none;
+  transition:border-color .2s,background .2s;
+}
+.nav-btn:hover{background:rgba(88,101,242,.1);border-color:rgba(88,101,242,.4)}
+
+/* ── Footer ── */
+footer{
+  text-align:center;padding:3rem 1.5rem 4rem;
+  color:var(--muted);font-size:.82rem;
+  border-top:1px solid var(--border);margin-top:3rem;
+}
+footer .final{
+  font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;
+  color:var(--text);margin-bottom:.5rem;
+}
+
+/* ── Animations ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.fade-in.visible{opacity:1;transform:none}
+
+/* ── Divider ── */
+.divider{height:1px;background:var(--border);margin:2rem 0;opacity:.5}
+
+/* ── Image placeholders ── */
+.screenshot{
+  background:linear-gradient(135deg,#0d0f1e 0%,#111320 100%);
+  border:1px solid var(--border);border-radius:10px;
+  padding:1.2rem;margin:.8rem 0;
+  font-size:.82rem;color:var(--muted);
+  text-align:center;
+}
+.screenshot .arrow{color:var(--accent);font-size:1.1rem}
+</style>
+</head>
+<body>
+
+<!-- Progress tracker -->
+<nav class="tracker" id="tracker">
+  <div class="tracker-dot" onclick="scrollTo('s1')" title="Telegram"></div>
+  <div class="tracker-dot" onclick="scrollTo('s2')" title="MongoDB"></div>
+  <div class="tracker-dot" onclick="scrollTo('s3')" title="GitHub"></div>
+  <div class="tracker-dot" onclick="scrollTo('s4')" title="Koyeb"></div>
+  <div class="tracker-dot" onclick="scrollTo('s5')" title="Cloudflare"></div>
+  <div class="tracker-dot" onclick="scrollTo('s6')" title="Finish"></div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-overlay"></div>
+  <div style="position:relative;z-index:1">
+    <div class="badge">📖 Complete Setup Guide · No Terminal Required</div>
+    <h1>Deploy Your<br><span>TG FileLink Bot</span></h1>
+    <p>A beginner-friendly, step-by-step guide to set up everything through websites — no coding or terminal needed.</p>
+    <div class="hero-steps">
+      <div class="hero-step"><div class="dot" style="background:#5865f2"></div> 1. Telegram</div>
+      <div class="hero-step"><div class="dot" style="background:#22c55e"></div> 2. MongoDB</div>
+      <div class="hero-step"><div class="dot" style="background:#f97316"></div> 3. GitHub</div>
+      <div class="hero-step"><div class="dot" style="background:#a855f7"></div> 4. Koyeb</div>
+      <div class="hero-step"><div class="dot" style="background:#eab308"></div> 5. Cloudflare</div>
+      <div class="hero-step"><div class="dot" style="background:#ec4899"></div> 6. Done! ✓</div>
+    </div>
+    <div class="callout info" style="max-width:560px;margin:0 auto;text-align:left">
+      <span class="callout-icon">💡</span>
+      <div>Everything in this guide is done on <strong>websites only</strong>. You can follow along on your phone or any browser. No app installation required.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- STEP 1: TELEGRAM -->
+<!-- ══════════════════════════════════════════════ -->
+<section class="container fade-in" id="s1">
+
+  <div class="step-card">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(88,101,242,.15)">📱</div>
+      <div class="card-header-text">
+        <h2>Step 1 — Set Up Telegram</h2>
+        <p>Create your bot and get your API credentials • Takes ~5 minutes</p>
+      </div>
+    </div>
+    <div class="card-body">
+
+      <h3 style="font-family:'Syne',sans-serif;margin-bottom:1rem;font-size:.95rem;color:#a5b4fc">1A · Create Your Bot with @BotFather</h3>
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">1</div>
+          <div class="step-content">
+            <strong>Open Telegram and search for @BotFather</strong>
+            <p>Tap the search icon 🔍 at the top, type <code style="background:#0a0b12;padding:1px 6px;border-radius:4px;font-family:monospace">@BotFather</code> and open the official account (it has a blue checkmark ✅).</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">2</div>
+          <div class="step-content">
+            <strong>Send the command /newbot</strong>
+            <p>Type and send <code style="background:#0a0b12;padding:1px 6px;border-radius:4px;font-family:monospace">/newbot</code> in the chat.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">3</div>
+          <div class="step-content">
+            <strong>Choose a display name</strong>
+            <p>BotFather asks: <em>"Alright, a new bot. How are we going to call it?"</em><br>
+            Type anything you want, e.g. <code style="background:#0a0b12;padding:1px 6px;border-radius:4px;font-family:monospace">My FileLink Bot</code></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">4</div>
+          <div class="step-content">
+            <strong>Choose a username (must end in "bot")</strong>
+            <p>BotFather asks for a username. It must end with the word "bot".<br>
+            Example: <code style="background:#0a0b12;padding:1px 6px;border-radius:4px;font-family:monospace">myfilelink_bot</code></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">5</div>
+          <div class="step-content">
+            <strong>📋 Copy your BOT TOKEN — save it!</strong>
+            <p>BotFather replies with a message containing your token. It looks like this:</p>
+            <div class="code">
+              <div class="label">Your Bot Token (example — yours will be different)</div>
+              <span class="hl">1234567890</span>:<span class="hl2">ABCdefGHIjklMNOpqrSTUvwxYZ-abc123</span>
+            </div>
+            <div class="callout warn"><span class="callout-icon">⚠️</span><div>Save this token somewhere safe (notes app, etc.). You'll need it later. Never share it with anyone!</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <h3 style="font-family:'Syne',sans-serif;margin-bottom:1rem;font-size:.95rem;color:#a5b4fc">1B · Get Your API ID & API Hash</h3>
+      <div class="callout info"><span class="callout-icon">ℹ️</span><div>These are separate from the bot token. They are your personal Telegram developer credentials.</div></div>
+      <div class="steps" style="margin-top:1rem">
+        <div class="step">
+          <div class="step-n">1</div>
+          <div class="step-content">
+            <strong>Open my.telegram.org in your browser</strong>
+            <p>Go to: <a href="https://my.telegram.org/apps" target="_blank" style="color:#a5b4fc">https://my.telegram.org/apps</a></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">2</div>
+          <div class="step-content">
+            <strong>Log in with your phone number</strong>
+            <p>Enter your phone number (with country code, e.g. +91…). Telegram will send a code to your Telegram app. Enter that code on the website.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">3</div>
+          <div class="step-content">
+            <strong>Click "API Development Tools"</strong>
+            <p>You'll see a dashboard. Click the <strong>API Development Tools</strong> link.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">4</div>
+          <div class="step-content">
+            <strong>Create a new application</strong>
+            <p>Fill in the form:<br>
+            • <strong>App title:</strong> anything (e.g. FileBot)<br>
+            • <strong>Short name:</strong> anything (e.g. filebot)<br>
+            • <strong>Platform:</strong> select Other<br>
+            • Leave the rest blank → click <strong>Create application</strong></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">5</div>
+          <div class="step-content">
+            <strong>📋 Copy your API ID and API Hash — save them!</strong>
+            <div class="code">
+              <div class="label">What you'll see (example)</div>
+              App api_id: <span class="hl">12345678</span><br>
+              App api_hash: <span class="hl2">abcdef1234567890abcdef1234567890</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <h3 style="font-family:'Syne',sans-serif;margin-bottom:1rem;font-size:.95rem;color:#a5b4fc">1C · Get Your Telegram User ID</h3>
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">1</div>
+          <div class="step-content">
+            <strong>Open @userinfobot in Telegram</strong>
+            <p>Search for <code style="background:#0a0b12;padding:1px 6px;border-radius:4px;font-family:monospace">@userinfobot</code> and open it.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">2</div>
+          <div class="step-content">
+            <strong>Send /start — it replies with your ID</strong>
+            <div class="code">
+              <div class="label">Example reply</div>
+              Id: <span class="hl">123456789</span><br>
+              First: John<br>
+              Username: @john
+            </div>
+            <p>The number next to "Id:" is your <strong>ADMIN_IDS</strong> value. Save it!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <h3 style="font-family:'Syne',sans-serif;margin-bottom:1rem;font-size:.95rem;color:#a5b4fc">1D · Create a Private DB Channel (Recommended)</h3>
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">1</div>
+          <div class="step-content">
+            <strong>Create a new private Telegram channel</strong>
+            <p>In Telegram: tap the pencil/compose icon → New Channel → give it a name (e.g. "FileBot DB") → set it to <strong>Private</strong>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">2</div>
+          <div class="step-content">
+            <strong>Add your bot as Admin</strong>
+            <p>Open the channel → tap the name at the top → Administrators → Add Administrator → search for your bot username → give it <strong>Post Messages</strong> permission → Save.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">3</div>
+          <div class="step-content">
+            <strong>Get the channel ID via @userinfobot</strong>
+            <p>Forward any message from your private channel to <code style="background:#0a0b12;padding:1px 6px;border-radius:4px;font-family:monospace">@userinfobot</code>. It will reply with the channel ID — it starts with <strong>-100</strong>, like <code style="background:#0a0b12;padding:1px 6px;border-radius:4px;font-family:monospace">-100123456789</code>. Save this as <strong>DB_CHANNEL_ID</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout success" style="margin-top:1.5rem">
+        <span class="callout-icon">✅</span>
+        <div><strong>Telegram setup complete!</strong> You should have: BOT_TOKEN · API_ID · API_HASH · Your User ID · DB_CHANNEL_ID</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- STEP 2: MONGODB -->
+<!-- ══════════════════════════════════════════════ -->
+<section class="container fade-in" id="s2">
+  <div class="step-card">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(34,197,94,.12)">🍃</div>
+      <div class="card-header-text">
+        <h2>Step 2 — Set Up MongoDB Atlas (Free Database)</h2>
+        <p>Cloud database where your bot stores all file info • 100% free forever</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">1</div>
+          <div class="step-content">
+            <strong>Go to MongoDB Atlas and create a free account</strong>
+            <p>Open: <a href="https://cloud.mongodb.com" target="_blank" style="color:#a5b4fc">https://cloud.mongodb.com</a><br>
+            Click <strong>Try Free</strong> → sign up with Google or email.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">2</div>
+          <div class="step-content">
+            <strong>Create a free cluster</strong>
+            <p>After signing in, you'll be asked to create a cluster:<br>
+            → Select <strong>M0 Free</strong> (the free tier)<br>
+            → Choose any cloud provider (AWS / Google — doesn't matter)<br>
+            → Choose any region close to you<br>
+            → Click <strong>Create Deployment</strong></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">3</div>
+          <div class="step-content">
+            <strong>Create a database user</strong>
+            <p>A popup appears asking you to create a user:<br>
+            → Username: anything you like (e.g. <code style="background:#0a0b12;padding:1px 6px;border-radius:4px;font-family:monospace">filebotuser</code>)<br>
+            → Password: click <strong>Autogenerate</strong> → copy the password!<br>
+            → Click <strong>Create Database User</strong></p>
+            <div class="callout warn"><span class="callout-icon">⚠️</span><div>Save your username and password now — you'll need them to build the connection string.</div></div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">4</div>
+          <div class="step-content">
+            <strong>Allow access from anywhere (required for Koyeb)</strong>
+            <p>→ Click <strong>Network Access</strong> in the left sidebar<br>
+            → Click <strong>Add IP Address</strong><br>
+            → Click <strong>Allow Access from Anywhere</strong> (adds 0.0.0.0/0)<br>
+            → Click <strong>Confirm</strong></p>
+            <div class="callout info"><span class="callout-icon">ℹ️</span><div>This is required because Koyeb's servers have dynamic IPs. This is safe for a bot application.</div></div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">5</div>
+          <div class="step-content">
+            <strong>Get your connection string</strong>
+            <p>→ Click <strong>Database</strong> in the left sidebar<br>
+            → Next to your cluster, click <strong>Connect</strong><br>
+            → Choose <strong>Drivers</strong><br>
+            → Select Driver: <strong>Python</strong>, version 3.6+<br>
+            → Copy the connection string shown</p>
+            <div class="code">
+              <div class="label">Connection string — replace &lt;password&gt; with your real password</div>
+              mongodb+srv://<span class="hl">filebotuser</span>:<span class="hl2">&lt;password&gt;</span>@cluster0.<span class="hl3">xxxxx</span>.mongodb.net/?retryWrites=true&w=majority
+            </div>
+            <p style="font-size:.85rem;color:var(--muted);margin-top:.5rem">Replace <code style="background:#0a0b12;padding:1px 6px;border-radius:4px;font-family:monospace">&lt;password&gt;</code> with the password you saved. This full string is your <strong>MONGO_URI</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout success" style="margin-top:1.5rem">
+        <span class="callout-icon">✅</span>
+        <div><strong>MongoDB ready!</strong> You now have your <strong>MONGO_URI</strong> connection string.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- STEP 3: GITHUB -->
+<!-- ══════════════════════════════════════════════ -->
+<section class="container fade-in" id="s3">
+  <div class="step-card">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(249,115,22,.12)">🐙</div>
+      <div class="card-header-text">
+        <h2>Step 3 — Upload to GitHub</h2>
+        <p>Host your bot code on GitHub so Koyeb can deploy it • Takes ~3 minutes</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">1</div>
+          <div class="step-content">
+            <strong>Create a free GitHub account</strong>
+            <p>Go to <a href="https://github.com" target="_blank" style="color:#a5b4fc">https://github.com</a> → click <strong>Sign up</strong> → follow the steps. If you already have an account, skip this.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">2</div>
+          <div class="step-content">
+            <strong>Create a new repository</strong>
+            <p>→ Click the <strong>+</strong> icon (top-right) → <strong>New repository</strong><br>
+            → Repository name: <code style="background:#0a0b12;padding:1px 6px;border-radius:4px;font-family:monospace">tg-filelink-bot</code><br>
+            → Set to <strong>Private</strong> (recommended)<br>
+            → Click <strong>Create repository</strong></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">3</div>
+          <div class="step-content">
+            <strong>Upload the zip file contents</strong>
+            <p>→ On your new empty repo page, click <strong>uploading an existing file</strong> (the link in the middle of the page)<br>
+            → <strong>Unzip</strong> the <code style="background:#0a0b12;padding:1px 6px;border-radius:4px;font-family:monospace">tg-filelink-bot.zip</code> file on your device first<br>
+            → Drag the <strong>entire unzipped folder contents</strong> onto the GitHub upload area (not the zip file itself — the files inside it)<br>
+            → Wait for all files to upload (you'll see them listed)</p>
+            <div class="callout info"><span class="callout-icon">ℹ️</span><div>On Android, you can use a file manager app to unzip. On iPhone, just tap the zip file and it unzips automatically.</div></div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">4</div>
+          <div class="step-content">
+            <strong>Commit the files</strong>
+            <p>→ Scroll down on the upload page<br>
+            → Leave the commit message as-is or type: <code style="background:#0a0b12;padding:1px 6px;border-radius:4px;font-family:monospace">Initial commit</code><br>
+            → Click <strong>Commit changes</strong></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">5</div>
+          <div class="step-content">
+            <strong>Verify the files are there</strong>
+            <p>You should see files like <code style="background:#0a0b12;padding:1px 6px;border-radius:4px;font-family:monospace">main.py</code>, <code style="background:#0a0b12;padding:1px 6px;border-radius:4px;font-family:monospace">config.py</code>, <code style="background:#0a0b12;padding:1px 6px;border-radius:4px;font-family:monospace">requirements.txt</code> on your repo page. If you see them — you're done!</p>
+          </div>
+        </div>
+      </div>
+      <div class="callout success" style="margin-top:1.5rem">
+        <span class="callout-icon">✅</span>
+        <div><strong>GitHub ready!</strong> Your code is now hosted and ready to be deployed.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- STEP 4: KOYEB -->
+<!-- ══════════════════════════════════════════════ -->
+<section class="container fade-in" id="s4">
+  <div class="step-card">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(168,85,247,.12)">🚀</div>
+      <div class="card-header-text">
+        <h2>Step 4 — Deploy on Koyeb</h2>
+        <p>Host and run your bot 24/7 on Koyeb's free plan • Takes ~5 minutes</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">1</div>
+          <div class="step-content">
+            <strong>Create a Koyeb account</strong>
+            <p>Go to <a href="https://www.koyeb.com" target="_blank" style="color:#a5b4fc">https://www.koyeb.com</a> → click <strong>Get Started</strong> → sign up with GitHub (easiest) or email.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">2</div>
+          <div class="step-content">
+            <strong>Create a new App</strong>
+            <p>→ On the Koyeb dashboard, click <strong>Create App</strong><br>
+            → Select <strong>GitHub</strong> as the deployment method<br>
+            → Authorize Koyeb to access your GitHub (click the authorization button)<br>
+            → Select your <strong>tg-filelink-bot</strong> repository<br>
+            → Branch: <strong>main</strong></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">3</div>
+          <div class="step-content">
+            <strong>Configure the build settings</strong>
+            <p>Scroll down to the build configuration section:<br>
+            → Builder: <strong>Buildpack</strong> (should be auto-selected)<br>
+            → Run command: type exactly: <code style="background:#0a0b12;padding:1px 6px;border-radius:4px;font-family:monospace">python main.py</code><br>
+            → Port: <code style="background:#0a0b12;padding:1px 6px;border-radius:4px;font-family:monospace">8080</code></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">4</div>
+          <div class="step-content">
+            <strong>Add Environment Variables</strong>
+            <p>This is the most important step. Scroll to <strong>Environment Variables</strong> and add each one below by clicking <strong>Add variable</strong>:</p>
+
+            <table class="env-table" style="margin-top:.8rem">
+              <thead>
+                <tr><th>Variable Name</th><th>Value / Where to find it</th><th></th></tr>
+              </thead>
+              <tbody>
+                <tr><td>BOT_TOKEN</td><td>Paste your bot token from BotFather</td><td><span class="tag tag-req">Required</span></td></tr>
+                <tr><td>API_ID</td><td>Your API ID number from my.telegram.org</td><td><span class="tag tag-req">Required</span></td></tr>
+                <tr><td>API_HASH</td><td>Your API hash from my.telegram.org</td><td><span class="tag tag-req">Required</span></td></tr>
+                <tr><td>MONGO_URI</td><td>Your full MongoDB connection string</td><td><span class="tag tag-req">Required</span></td></tr>
+                <tr><td>DB_NAME</td><td>filebot</td><td><span class="tag tag-req">Required</span></td></tr>
+                <tr><td>ADMIN_IDS</td><td>Your Telegram user ID number</td><td><span class="tag tag-req">Required</span></td></tr>
+                <tr><td>DB_CHANNEL_ID</td><td>Your private channel ID (e.g. -100123456789) or 0</td><td><span class="tag tag-opt">Optional</span></td></tr>
+                <tr><td>PORT</td><td>8080</td><td><span class="tag tag-req">Required</span></td></tr>
+                <tr><td>LOG_LEVEL</td><td>INFO</td><td><span class="tag tag-opt">Optional</span></td></tr>
+                <tr><td>BACKEND_URL</td><td>⏳ Fill this AFTER first deploy (see note below)</td><td><span class="tag tag-req">Required</span></td></tr>
+                <tr><td>WORKER_URL</td><td>⏳ Fill this AFTER Cloudflare deploy (Step 5)</td><td><span class="tag tag-req">Required</span></td></tr>
+              </tbody>
+            </table>
+
+            <div class="callout tip" style="margin-top:1rem">
+              <span class="callout-icon">💡</span>
+              <div>For <strong>BACKEND_URL</strong> and <strong>WORKER_URL</strong> — put a placeholder like <code style="background:rgba(0,0,0,.3);padding:1px 5px;border-radius:3px;font-family:monospace">https://placeholder.com</code> for now. You'll update them after the deployments. The bot will still start.</div>
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">5</div>
+          <div class="step-content">
+            <strong>Deploy!</strong>
+            <p>Click <strong>Deploy</strong>. Koyeb will:<br>
+            1. Download your code from GitHub<br>
+            2. Install Python packages (takes 1–2 min)<br>
+            3. Start your bot<br><br>
+            You'll see a build log in real time. Wait until it says <strong>Healthy</strong> with a green dot.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">6</div>
+          <div class="step-content">
+            <strong>Copy your Koyeb app URL</strong>
+            <p>After deployment succeeds, look for your app's public URL. It looks like:<br>
+            <code style="background:#0a0b12;padding:3px 8px;border-radius:5px;font-family:monospace;font-size:.85rem">https://your-app-name-xxxxx.koyeb.app</code><br><br>
+            This is your <strong>BACKEND_URL</strong>. Go to <strong>Settings → Environment Variables</strong> in Koyeb and update <code style="background:#0a0b12;padding:1px 6px;border-radius:4px;font-family:monospace">BACKEND_URL</code> with this real URL, then click <strong>Save and Redeploy</strong>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">7</div>
+          <div class="step-content">
+            <strong>Test your bot now!</strong>
+            <p>Open Telegram and search for your bot's username. Send <code style="background:#0a0b12;padding:1px 6px;border-radius:4px;font-family:monospace">/start</code>. If it replies — your bot is live! 🎉</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout success" style="margin-top:1.5rem">
+        <span class="callout-icon">✅</span>
+        <div><strong>Bot is running!</strong> Now you need to set up Cloudflare for the permanent links to work.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- STEP 5: CLOUDFLARE (NO TERMINAL) -->
+<!-- ══════════════════════════════════════════════ -->
+<section class="container fade-in" id="s5">
+  <div class="step-card">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(234,179,8,.12)">☁️</div>
+      <div class="card-header-text">
+        <h2>Step 5 — Set Up Cloudflare Worker</h2>
+        <p>Create the permanent link gateway — done entirely in the Cloudflare website dashboard • No terminal!</p>
+      </div>
+    </div>
+    <div class="card-body">
+
+      <div class="callout success">
+        <span class="callout-icon">🎉</span>
+        <div><strong>Good news!</strong> Cloudflare has a built-in code editor right in the browser. You do NOT need any terminal, npm, or Wrangler CLI. Just copy and paste!</div>
+      </div>
+
+      <div class="steps" style="margin-top:1.5rem">
+        <div class="step">
+          <div class="step-n">1</div>
+          <div class="step-content">
+            <strong>Create a Cloudflare account</strong>
+            <p>Go to <a href="https://dash.cloudflare.com/sign-up" target="_blank" style="color:#a5b4fc">https://dash.cloudflare.com/sign-up</a> → sign up with your email. It's completely free — you don't need to add a domain or credit card.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">2</div>
+          <div class="step-content">
+            <strong>Navigate to Workers & Pages</strong>
+            <p>→ After logging in, look at the left sidebar<br>
+            → Click <strong>Workers & Pages</strong><br>
+            → You'll see the Workers overview page</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">3</div>
+          <div class="step-content">
+            <strong>Create a new Worker</strong>
+            <p>→ Click the blue <strong>Create</strong> button (top-right)<br>
+            → Select <strong>Create Worker</strong><br>
+            → You'll see a default "Hello World" worker already open in the editor</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">4</div>
+          <div class="step-content">
+            <strong>Give your Worker a name</strong>
+            <p>At the top of the page, there's a text field with the worker name (something like <code style="background:#0a0b12;padding:1px 6px;border-radius:4px;font-family:monospace">worker-abc123</code>).<br>
+            Change it to something meaningful, e.g.: <code style="background:#0a0b12;padding:1px 6px;border-radius:4px;font-family:monospace">tg-filelink-gateway</code></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">5</div>
+          <div class="step-content">
+            <strong>Replace the code in the editor</strong>
+            <p>You'll see a code editor on the right side of the screen with some default code. <strong>Select ALL of it</strong> (Ctrl+A or tap and hold → Select All) and <strong>delete it</strong>.</p>
+            <p style="margin-top:.5rem">Then paste the code below. The code is from your <code style="background:#0a0b12;padding:1px 6px;border-radius:4px;font-family:monospace">worker/worker.js</code> file in the zip — it's also written out here for you:</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- The worker code to paste -->
+      <div style="margin:1.5rem 0">
+        <div class="callout warn" style="margin-bottom:.8rem">
+          <span class="callout-icon">📋</span>
+          <div><strong>Copy the entire code below</strong> and paste it into the Cloudflare Worker editor. Then change <code style="background:rgba(0,0,0,.3);padding:1px 5px;border-radius:3px;font-family:monospace">https://your-app.koyeb.app</code> to your actual Koyeb URL.</div>
+        </div>
+        <div class="code" style="max-height:380px;overflow-y:auto">
+<span class="hl">// ═══════════════════════════════════════════════════</span><br>
+<span class="hl">// TG FileLink Bot — Cloudflare Worker Gateway</span><br>
+<span class="hl">// IMPORTANT: Change the URL below to your Koyeb URL!</span><br>
+<span class="hl">// ═══════════════════════════════════════════════════</span><br>
+<br>
+<span class="hl3">const</span> BACKEND_URL = <span class="hl2">"https://YOUR-APP-NAME.koyeb.app"</span>;<br>
+<span class="hl">// 👆 CHANGE THIS to your actual Koyeb app URL</span><br>
+<br>
+<span class="hl3">const</span> FORWARD_HEADERS = [<span class="hl2">"range"</span>, <span class="hl2">"if-range"</span>, <span class="hl2">"if-modified-since"</span>, <span class="hl2">"if-none-match"</span>, <span class="hl2">"accept"</span>];<br>
+<span class="hl3">const</span> EXPOSE_HEADERS = [<span class="hl2">"content-length"</span>, <span class="hl2">"content-range"</span>, <span class="hl2">"content-type"</span>, <span class="hl2">"content-disposition"</span>, <span class="hl2">"accept-ranges"</span>, <span class="hl2">"etag"</span>, <span class="hl2">"last-modified"</span>].join(<span class="hl2">", "</span>);<br>
+<br>
+<span class="hl3">function</span> withCors(headers) {<br>
+&nbsp;&nbsp;headers.set(<span class="hl2">"Access-Control-Allow-Origin"</span>, <span class="hl2">"*"</span>);<br>
+&nbsp;&nbsp;headers.set(<span class="hl2">"Access-Control-Allow-Methods"</span>, <span class="hl2">"GET, HEAD, OPTIONS"</span>);<br>
+&nbsp;&nbsp;headers.set(<span class="hl2">"Access-Control-Allow-Headers"</span>, <span class="hl2">"Range, Content-Type, Authorization"</span>);<br>
+&nbsp;&nbsp;headers.set(<span class="hl2">"Access-Control-Expose-Headers"</span>, EXPOSE_HEADERS);<br>
+&nbsp;&nbsp;<span class="hl3">return</span> headers;<br>
+}<br>
+<br>
+<span class="hl3">function</span> upstreamHeaders(request) {<br>
+&nbsp;&nbsp;<span class="hl3">const</span> h = <span class="hl3">new</span> Headers();<br>
+&nbsp;&nbsp;<span class="hl3">for</span> (<span class="hl3">const</span> key <span class="hl3">of</span> FORWARD_HEADERS) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hl3">const</span> val = request.headers.get(key);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hl3">if</span> (val) h.set(key, val);<br>
+&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;<span class="hl3">const</span> ip = request.headers.get(<span class="hl2">"CF-Connecting-IP"</span>);<br>
+&nbsp;&nbsp;<span class="hl3">if</span> (ip) h.set(<span class="hl2">"X-Forwarded-For"</span>, ip);<br>
+&nbsp;&nbsp;h.set(<span class="hl2">"X-Worker-Proxy"</span>, <span class="hl2">"cloudflare"</span>);<br>
+&nbsp;&nbsp;<span class="hl3">return</span> h;<br>
+}<br>
+<br>
+<span class="hl3">async function</span> proxy(request, backendPath) {<br>
+&nbsp;&nbsp;<span class="hl3">const</span> url = BACKEND_URL + backendPath;<br>
+&nbsp;&nbsp;<span class="hl3">let</span> upstream;<br>
+&nbsp;&nbsp;<span class="hl3">try</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;upstream = <span class="hl3">await</span> fetch(<span class="hl3">new</span> Request(url, { method: request.method, headers: upstreamHeaders(request), redirect: <span class="hl2">"follow"</span> }));<br>
+&nbsp;&nbsp;} <span class="hl3">catch</span> (err) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hl3">return new</span> Response(<span class="hl2">"Backend unreachable: "</span> + err.message, { status: <span class="hl4">502</span> });<br>
+&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;<span class="hl3">const</span> responseHeaders = <span class="hl3">new</span> Headers();<br>
+&nbsp;&nbsp;<span class="hl3">for</span> (<span class="hl3">const</span> key <span class="hl3">of</span> EXPOSE_HEADERS.split(<span class="hl2">", "</span>)) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hl3">const</span> val = upstream.headers.get(key);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hl3">if</span> (val) responseHeaders.set(key, val);<br>
+&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;withCors(responseHeaders);<br>
+&nbsp;&nbsp;<span class="hl3">return new</span> Response(upstream.body, { status: upstream.status, statusText: upstream.statusText, headers: responseHeaders });<br>
+}<br>
+<br>
+<span class="hl3">async function</span> handleRequest(request) {<br>
+&nbsp;&nbsp;<span class="hl3">const</span> { pathname, search } = <span class="hl3">new</span> URL(request.url);<br>
+&nbsp;&nbsp;<span class="hl3">if</span> (request.method === <span class="hl2">"OPTIONS"</span>) <span class="hl3">return new</span> Response(<span class="hl3">null</span>, { status: <span class="hl4">204</span>, headers: withCors(<span class="hl3">new</span> Headers()) });<br>
+&nbsp;&nbsp;<span class="hl3">if</span> (pathname === <span class="hl2">"/health"</span>) <span class="hl3">return new</span> Response(JSON.stringify({ status: <span class="hl2">"ok"</span>, gateway: <span class="hl2">"cloudflare"</span> }), { status: <span class="hl4">200</span>, headers: withCors(<span class="hl3">new</span> Headers({ <span class="hl2">"Content-Type"</span>: <span class="hl2">"application/json"</span> })) });<br>
+&nbsp;&nbsp;<span class="hl3">if</span> (/^\/file\/[^/]+$/.test(pathname)) <span class="hl3">return</span> proxy(request, pathname);<br>
+&nbsp;&nbsp;<span class="hl3">if</span> (/^\/stream\/[^/]+$/.test(pathname)) <span class="hl3">return</span> proxy(request, pathname);<br>
+&nbsp;&nbsp;<span class="hl3">if</span> (pathname.startsWith(<span class="hl2">"/verify"</span>)) <span class="hl3">return</span> proxy(request, pathname + search);<br>
+&nbsp;&nbsp;<span class="hl3">return new</span> Response(JSON.stringify({ error: <span class="hl2">"Not found"</span>, hint: <span class="hl2">"Use /file/{file_id}"</span> }), { status: <span class="hl4">404</span>, headers: withCors(<span class="hl3">new</span> Headers({ <span class="hl2">"Content-Type"</span>: <span class="hl2">"application/json"</span> })) });<br>
+}<br>
+<br>
+addEventListener(<span class="hl2">"fetch"</span>, (event) =&gt; { event.respondWith(handleRequest(event.request)); });
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">6</div>
+          <div class="step-content">
+            <strong>Update the Koyeb URL in the code</strong>
+            <p>Find this line in the code you just pasted:</p>
+            <div class="code"><span class="hl3">const</span> BACKEND_URL = <span class="hl2">"https://YOUR-APP-NAME.koyeb.app"</span>;</div>
+            <p>Replace <code style="background:#0a0b12;padding:1px 6px;border-radius:4px;font-family:monospace">https://YOUR-APP-NAME.koyeb.app</code> with your <strong>actual Koyeb URL</strong> that you copied in Step 4.</p>
+            <p>Example:</p>
+            <div class="code"><span class="hl3">const</span> BACKEND_URL = <span class="hl2">"https://tg-filelink-bot-abc12.koyeb.app"</span>;</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">7</div>
+          <div class="step-content">
+            <strong>Click "Save and Deploy"</strong>
+            <p>→ Click the <strong>Save and Deploy</strong> button (blue button in the editor)<br>
+            → Wait a few seconds — Cloudflare deploys it instantly<br>
+            → You'll see a success message: "Your Worker has been deployed"</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">8</div>
+          <div class="step-content">
+            <strong>📋 Copy your Worker URL</strong>
+            <p>After deploying, you'll see your Worker URL. It looks like:</p>
+            <div class="code">https://<span class="hl">tg-filelink-gateway</span>.<span class="hl2">your-account-name</span>.workers.dev</div>
+            <p>This is your <strong>WORKER_URL</strong>. Copy it!</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">9</div>
+          <div class="step-content">
+            <strong>Test your Worker</strong>
+            <p>Open your Worker URL + /health in a browser:</p>
+            <div class="code">https://tg-filelink-gateway.your-account.workers.dev<span class="hl">/health</span></div>
+            <p>You should see: <code style="background:#0a0b12;padding:2px 8px;border-radius:4px;font-family:monospace">{"status":"ok","gateway":"cloudflare"}</code></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">10</div>
+          <div class="step-content">
+            <strong>Update WORKER_URL in Koyeb</strong>
+            <p>→ Go back to your Koyeb dashboard<br>
+            → Open your app → <strong>Settings</strong> → <strong>Environment Variables</strong><br>
+            → Find <code style="background:#0a0b12;padding:1px 6px;border-radius:4px;font-family:monospace">WORKER_URL</code> and update it with your Worker URL<br>
+            → Click <strong>Save</strong> → Koyeb will automatically redeploy</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout success" style="margin-top:1.5rem">
+        <span class="callout-icon">✅</span>
+        <div><strong>Cloudflare Worker deployed!</strong> Permanent links now work through Cloudflare.</div>
+      </div>
+
+      <!-- How to update BACKEND if Koyeb URL changes -->
+      <div class="divider"></div>
+      <h3 style="font-family:'Syne',sans-serif;font-size:.95rem;color:#a5b4fc;margin-bottom:.8rem">🔄 How to Update if Your Koyeb URL Changes</h3>
+      <p style="color:var(--muted);font-size:.88rem">If you ever redeploy on Koyeb and your URL changes, you don't lose your permanent links! Just:</p>
+      <div class="steps" style="margin-top:.8rem">
+        <div class="step">
+          <div class="step-n">1</div>
+          <div class="step-content"><strong>Go to Cloudflare Dashboard → Workers & Pages → tg-filelink-gateway</strong></div>
+        </div>
+        <div class="step">
+          <div class="step-n">2</div>
+          <div class="step-content"><strong>Click Edit Code</strong> → find the BACKEND_URL line → update the URL → Save and Deploy</div>
+        </div>
+        <div class="step">
+          <div class="step-n">3</div>
+          <div class="step-content"><strong>Done!</strong> All existing links keep working immediately. No data lost.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- STEP 6: FINAL CHECKLIST -->
+<!-- ══════════════════════════════════════════════ -->
+<section class="container fade-in" id="s6">
+  <div class="step-card">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(236,72,153,.12)">🎉</div>
+      <div class="card-header-text">
+        <h2>Step 6 — Final Checklist & Testing</h2>
+        <p>Verify everything is working correctly</p>
+      </div>
+    </div>
+    <div class="card-body">
+
+      <h3 style="font-family:'Syne',sans-serif;font-size:.95rem;color:#a5b4fc;margin-bottom:1rem">✅ Final Checklist</h3>
+
+      <div style="display:flex;flex-direction:column;gap:.7rem">
+        <label style="display:flex;align-items:flex-start;gap:.8rem;cursor:pointer;padding:.7rem;background:#0a0b12;border-radius:8px;border:1px solid var(--border)">
+          <input type="checkbox" style="margin-top:.2rem;accent-color:#5865f2">
+          <span style="font-size:.88rem">Bot replies to <code style="background:#13141f;padding:1px 5px;border-radius:3px;font-family:monospace">/start</code> in Telegram</span>
+        </label>
+        <label style="display:flex;align-items:flex-start;gap:.8rem;cursor:pointer;padding:.7rem;background:#0a0b12;border-radius:8px;border:1px solid var(--border)">
+          <input type="checkbox" style="margin-top:.2rem;accent-color:#5865f2">
+          <span style="font-size:.88rem">Bot gives a link when you send it a file</span>
+        </label>
+        <label style="display:flex;align-items:flex-start;gap:.8rem;cursor:pointer;padding:.7rem;background:#0a0b12;border-radius:8px;border:1px solid var(--border)">
+          <input type="checkbox" style="margin-top:.2rem;accent-color:#5865f2">
+          <span style="font-size:.88rem">The file link opens in browser (streams/downloads the file)</span>
+        </label>
+        <label style="display:flex;align-items:flex-start;gap:.8rem;cursor:pointer;padding:.7rem;background:#0a0b12;border-radius:8px;border:1px solid var(--border)">
+          <input type="checkbox" style="margin-top:.2rem;accent-color:#5865f2">
+          <span style="font-size:.88rem">Koyeb health check: <code style="background:#13141f;padding:1px 5px;border-radius:3px;font-family:monospace">https://your-app.koyeb.app/health</code> returns OK</span>
+        </label>
+        <label style="display:flex;align-items:flex-start;gap:.8rem;cursor:pointer;padding:.7rem;background:#0a0b12;border-radius:8px;border:1px solid var(--border)">
+          <input type="checkbox" style="margin-top:.2rem;accent-color:#5865f2">
+          <span style="font-size:.88rem">Cloudflare health check: <code style="background:#13141f;padding:1px 5px;border-radius:3px;font-family:monospace">https://yourname.workers.dev/health</code> returns OK</span>
+        </label>
+        <label style="display:flex;align-items:flex-start;gap:.8rem;cursor:pointer;padding:.7rem;background:#0a0b12;border-radius:8px;border:1px solid var(--border)">
+          <input type="checkbox" style="margin-top:.2rem;accent-color:#5865f2">
+          <span style="font-size:.88rem">Admin command <code style="background:#13141f;padding:1px 5px;border-radius:3px;font-family:monospace">/stats</code> works in Telegram</span>
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <h3 style="font-family:'Syne',sans-serif;font-size:.95rem;color:#a5b4fc;margin-bottom:1rem">🔧 Common Issues & Fixes</h3>
+      <div style="display:flex;flex-direction:column;gap:.8rem">
+        <div style="background:#0a0b12;border:1px solid var(--border);border-left:3px solid #f87171;border-radius:8px;padding:.9rem 1rem">
+          <strong style="font-size:.88rem;color:#fca5a5">Bot doesn't respond to /start</strong>
+          <p style="color:var(--muted);font-size:.82rem;margin-top:.3rem">Check Koyeb logs for errors. Most likely: wrong BOT_TOKEN, API_ID, or API_HASH. Double-check them in Koyeb Environment Variables.</p>
+        </div>
+        <div style="background:#0a0b12;border:1px solid var(--border);border-left:3px solid #f87171;border-radius:8px;padding:.9rem 1rem">
+          <strong style="font-size:.88rem;color:#fca5a5">MongoDB connection error</strong>
+          <p style="color:var(--muted);font-size:.82rem;margin-top:.3rem">Make sure you allowed 0.0.0.0/0 in Atlas Network Access. Also check your MONGO_URI has the correct password (no &lt;&gt; brackets around it).</p>
+        </div>
+        <div style="background:#0a0b12;border:1px solid var(--border);border-left:3px solid #f87171;border-radius:8px;padding:.9rem 1rem">
+          <strong style="font-size:.88sm;color:#fca5a5">File links don't work / 502 error</strong>
+          <p style="color:var(--muted);font-size:.82rem;margin-top:.3rem">The BACKEND_URL in your Cloudflare Worker code or Koyeb environment variable is wrong. Update BACKEND_URL in the Worker code to your exact Koyeb URL.</p>
+        </div>
+        <div style="background:#0a0b12;border:1px solid var(--border);border-left:3px solid #f87171;border-radius:8px;padding:.9rem 1rem">
+          <strong style="font-size:.88rem;color:#fca5a5">Koyeb shows "Unhealthy"</strong>
+          <p style="color:var(--muted);font-size:.82rem;margin-top:.3rem">Make sure PORT=8080 is set in environment variables. The health check endpoint is /health on port 8080.</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <h3 style="font-family:'Syne',sans-serif;font-size:.95rem;color:#a5b4fc;margin-bottom:1rem">⚙️ Useful Admin Commands to Try</h3>
+      <div class="code">
+        <div class="label">Send these in your Telegram bot chat</div>
+        <span class="hl">/stats</span>          — See number of users and files<br>
+        <span class="hl">/settings</span>       — Toggle features on/off (shows inline buttons)<br>
+        <span class="hl">/addchannel</span> @yourchannel  — Add force-subscribe channel<br>
+        <span class="hl">/set_protection on</span>  — Enable file forwarding protection<br>
+        <span class="hl">/set_autodelete 600</span> — Auto-delete files after 10 minutes<br>
+        <span class="hl">/set_verify on</span>  — Enable token verification system<br>
+        <span class="hl">/broadcast</span>      — Reply to any message with this to broadcast
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Summary of all values -->
+<section class="container fade-in">
+  <div class="step-card">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(88,101,242,.12)">📋</div>
+      <div class="card-header-text">
+        <h2>Quick Reference — All Values You Need</h2>
+        <p>Fill this in as you go through each step</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <table class="env-table">
+        <thead>
+          <tr><th>Variable</th><th>Where you get it</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>BOT_TOKEN</td><td>@BotFather → /newbot</td><td><span class="tag tag-req">Step 1A</span></td></tr>
+          <tr><td>API_ID</td><td>my.telegram.org/apps</td><td><span class="tag tag-req">Step 1B</span></td></tr>
+          <tr><td>API_HASH</td><td>my.telegram.org/apps</td><td><span class="tag tag-req">Step 1B</span></td></tr>
+          <tr><td>ADMIN_IDS</td><td>@userinfobot → your ID number</td><td><span class="tag tag-req">Step 1C</span></td></tr>
+          <tr><td>DB_CHANNEL_ID</td><td>Forward msg to @userinfobot from your channel</td><td><span class="tag tag-opt">Step 1D</span></td></tr>
+          <tr><td>MONGO_URI</td><td>MongoDB Atlas → Connect → Drivers → connection string</td><td><span class="tag tag-req">Step 2</span></td></tr>
+          <tr><td>DB_NAME</td><td>Just type: filebot</td><td><span class="tag tag-req">Fixed</span></td></tr>
+          <tr><td>PORT</td><td>Just type: 8080</td><td><span class="tag tag-req">Fixed</span></td></tr>
+          <tr><td>BACKEND_URL</td><td>Koyeb dashboard → your app URL after deploy</td><td><span class="tag tag-req">Step 4</span></td></tr>
+          <tr><td>WORKER_URL</td><td>Cloudflare dashboard → Worker URL after deploy</td><td><span class="tag tag-req">Step 5</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="final">🎉 Your bot is live!</div>
+    <p>Every file you send to the bot is now available at a permanent link through Cloudflare.</p>
+    <p style="margin-top:.5rem">Links look like: <code style="background:#13141f;padding:2px 8px;border-radius:4px;font-family:monospace">https://yourname.workers.dev/file/aBcDeFgH</code></p>
+    <p style="margin-top:1rem;font-size:.75rem;color:#3d4058">TG FileLink Bot · MIT License · No terminal required guide</p>
+  </div>
+</footer>
+
+<script>
+// Scroll to section
+function scrollTo(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// Intersection observer for fade-in
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Tracker dots
+const sections = ['s1','s2','s3','s4','s5','s6'];
+const dots = document.querySelectorAll('.tracker-dot');
+const sectionObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const idx = sections.indexOf(e.target.id);
+      dots.forEach((d,i) => d.classList.toggle('active', i === idx));
+    }
+  });
+}, { threshold: 0.4 });
+sections.forEach(id => { const el = document.getElementById(id); if(el) sectionObs.observe(el); });
+</script>
+</body>
+</html>
